@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Portal | AnomalyDetect AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-shield-halved"></i> <span>ANOMALYDETECT</span> AI
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="console.html">Console</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="security_portal.html" class="active">Security Portal</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="architecture.html">Architecture</a></li>
+                    <li><a href="docs.html">Docs</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SOC Main Portal Workspace -->
+    <section>
+        <h2 class="section-title">Security Operations Center <span>(SOC)</span></h2>
+        <p class="section-subtitle">Manage active alerts, inspect risk thresholds, isolate malicious hosts, and review threat intelligence bulletins.</p>
+
+        <div class="dashboard-grid">
+            <!-- Left Column: Metrics and Recommendations -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                <!-- Threat Index Dial Card -->
+                <div class="card" style="margin-bottom: 0; text-align: center;">
+                    <h3 class="card-title" style="text-align: left;"><span><i class="fa-solid fa-gauge-high"></i> System Threat Index</span></h3>
+                    <div class="threat-gauge-container">
+                        <div class="threat-dial">
+                            <svg class="threat-dial-svg" viewBox="0 0 160 160">
+                                <circle class="threat-dial-bg" cx="80" cy="80" r="70"/>
+                                <circle class="threat-dial-fill" cx="80" cy="80" r="70"/>
+                            </svg>
+                            <div class="threat-dial-text">
+                                <div id="soc-threat-value" class="threat-dial-value">0%</div>
+                                <div class="threat-dial-label">Threat Level</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 10px;">
+                        Status: <strong style="color: var(--cyber-red);">WARNING INDEX</strong>. Model detects heightened SYN error occurrences across inbound port switches.
+                    </p>
+                </div>
+
+                <!-- Incident Risk Assessment Card -->
+                <div class="card" style="margin-bottom: 0;">
+                    <h3 class="card-title"><span><i class="fa-solid fa-list-check"></i> Risk Audit Checklist</span></h3>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem;">
+                        <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                            <span><i class="fa-solid fa-shield-halved" style="color: var(--cyber-green); margin-right: 8px;"></i> SQL Databases</span>
+                            <span class="badge badge-success">SECURED</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                            <span><i class="fa-solid fa-server" style="color: var(--cyber-green); margin-right: 8px;"></i> DMZ Sockets</span>
+                            <span class="badge badge-success">CLEAN</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                            <span><i class="fa-solid fa-network-wired" style="color: var(--cyber-orange); margin-right: 8px;"></i> Port 80 Ingress Rate</span>
+                            <span class="badge badge-warning">HEAVY INGEST</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 4px;">
+                            <span><i class="fa-solid fa-triangle-exclamation" style="color: var(--cyber-red); margin-right: 8px;"></i> Inbound Syn Requests</span>
+                            <span class="badge badge-danger">PROBABLE FLOOD</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Recommendations Card -->
+                <div class="card" style="margin-bottom: 0;">
+                    <h3 class="card-title"><span><i class="fa-solid fa-lightbulb"></i> Response Guidance</span></h3>
+                    <div style="font-size: 0.9rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <strong style="color: var(--accent-cyan);"><i class="fa-solid fa-hand-holding-hand"></i> Inbound SYN Flood Mitigation</strong>
+                            <p style="margin-top: 4px;">Enforce rate limits on target ports and drop packets from TCP sources that yield a <code>serror_rate</code> exceeding 0.70.</p>
+                        </div>
+                        <div>
+                            <strong style="color: var(--accent-cyan);"><i class="fa-solid fa-eye-slash"></i> Restrict Port Probes</strong>
+                            <p style="margin-top: 4px;">Deploy router constraints to drop consecutive connection sweeps across closed ports with <code>REJ</code> statuses.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Alerts and Threat Intelligence Feed -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                <!-- Active Threat Alerts Feed Card -->
+                <div class="card" style="margin-bottom: 0;">
+                    <h3 class="card-title"><span><i class="fa-solid fa-bell-slash"></i> Active Security Alerts</span></h3>
+                    <div class="table-responsive">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Alert Signature</th>
+                                    <th>Source IP</th>
+                                    <th>Risk Severity</th>
+                                    <th>Incident Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>TCP SYN Flood</strong></td>
+                                    <td><code>184.22.109.5</code></td>
+                                    <td><span class="badge badge-danger">Critical</span></td>
+                                    <td>
+                                        <button class="btn btn-danger btn-sm btn-soc-action" data-action="isolate" data-target="184.22.109.5">Isolate IP</button>
+                                        <button class="btn btn-secondary btn-sm btn-soc-action" data-action="dismiss" data-target="184.22.109.5">Dismiss</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Portsweep Probe</strong></td>
+                                    <td><code>10.0.12.86</code></td>
+                                    <td><span class="badge badge-warning">High</span></td>
+                                    <td>
+                                        <button class="btn btn-danger btn-sm btn-soc-action" data-action="isolate" data-target="10.0.12.86">Isolate IP</button>
+                                        <button class="btn btn-secondary btn-sm btn-soc-action" data-action="dismiss" data-target="10.0.12.86">Dismiss</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Remote Web Exploit</strong></td>
+                                    <td><code>192.168.10.205</code></td>
+                                    <td><span class="badge badge-warning">High</span></td>
+                                    <td>
+                                        <button class="btn btn-danger btn-sm btn-soc-action" data-action="isolate" data-target="192.168.10.205">Isolate IP</button>
+                                        <button class="btn btn-secondary btn-sm btn-soc-action" data-action="dismiss" data-target="192.168.10.205">Dismiss</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Guest Password Guessing</strong></td>
+                                    <td><code>172.16.4.52</code></td>
+                                    <td><span class="badge badge-info">Medium</span></td>
+                                    <td>
+                                        <button class="btn btn-danger btn-sm btn-soc-action" data-action="isolate" data-target="172.16.4.52">Isolate IP</button>
+                                        <button class="btn btn-secondary btn-sm btn-soc-action" data-action="dismiss" data-target="172.16.4.52">Dismiss</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Threat Intelligence Bulletin Feed Card -->
+                <div class="card" style="margin-bottom: 0;">
+                    <h3 class="card-title"><span><i class="fa-solid fa-rss"></i> Global Threat Intelligence Bulletin</span></h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">Live updates on emerging vectors, exploits, and anomalies tracked by cybersecurity feeds.</p>
+                    
+                    <!-- Timeline feed -->
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot critical"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-meta">
+                                    <span>VULN BULLETIN // CVE-2026-9042</span>
+                                    <span>JUST NOW</span>
+                                </div>
+                                <h4 class="timeline-title" style="color: var(--cyber-red);">Active Mirai Variant Botnet Scanning</h4>
+                                <p class="timeline-desc">Bots are scanning WAN networks for port 23/2323 to launch Telnet credentials probes. Random Forest is flagging high port-sweep triggers.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot high"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-meta">
+                                    <span>THREAT VECTOR // RECON FEED</span>
+                                    <span>4 HOURS AGO</span>
+                                </div>
+                                <h4 class="timeline-title" style="color: var(--cyber-orange);">SYN Flood Wave targetting Apache Nodes</h4>
+                                <p class="timeline-desc">Increased DoS attacks utilizing spoofed IPs targeting HTTP routes. Characterized by zero transmission bytes and high SYN flags.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot info"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-meta">
+                                    <span>INTEL MEMO // CIC CORRELATION</span>
+                                    <span>1 DAY AGO</span>
+                                </div>
+                                <h4 class="timeline-title" style="color: var(--accent-cyan);">NSL-KDD Feature Weights Re-evaluated</h4>
+                                <p class="timeline-desc">Academic studies confirm <code>dst_host_serror_rate</code> and <code>serror_rate</code> are primary indicators for modern connection anomaly detection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-text">
+                &copy; 2026 AnomalyDetect AI. Built for Academic and Portfolio submissions.
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="console.html">Console</a>
+                <a href="analytics.html">Analytics</a>
+                <a href="security_portal.html">Security Portal</a>
+                <a href="reports.html">Reports</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="docs.html">Docs</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

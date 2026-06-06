@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Architecture | AnomalyDetect AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-shield-halved"></i> <span>ANOMALYDETECT</span> AI
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="console.html">Console</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="security_portal.html">Security Portal</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="architecture.html" class="active">Architecture</a></li>
+                    <li><a href="docs.html">Docs</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Architecture Section -->
+    <section>
+        <h2 class="section-title">System <span>Architecture</span></h2>
+        <p class="section-subtitle">A deep dive into the machine learning data pipeline, classification stages, and technology integrations.</p>
+
+        <!-- Pipeline Flowchart Diagram -->
+        <div class="card">
+            <h3 class="card-title"><span><i class="fa-solid fa-diagram-project"></i> ML Ingestion Pipeline Flow</span></h3>
+            <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 0.95rem;">
+                The schematic below documents how inbound network packet sessions are ingested, preprocessed, scaled, and analyzed by the ensemble models in real-time.
+            </p>
+            
+            <div class="arch-diagram-flow">
+                <!-- Node 1 -->
+                <div class="arch-node">
+                    <i class="fa-solid fa-network-wired arch-icon"></i>
+                    <div class="arch-details">
+                        <h4>1. Network Traffic Ingress</h4>
+                        <p>Raw sockets capture TCP/UDP session segments passing through edge router routers.</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-down arch-arrow"></i>
+
+                <!-- Node 2 -->
+                <div class="arch-node">
+                    <i class="fa-solid fa-database arch-icon"></i>
+                    <div class="arch-details">
+                        <h4>2. Data Collection (Schema Mapping)</h4>
+                        <p>Extracts 41 structural parameters mapping duration, byte weights, services, and error rates.</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-down arch-arrow"></i>
+
+                <!-- Node 3 -->
+                <div class="arch-node">
+                    <i class="fa-solid fa-gears arch-icon"></i>
+                    <div class="arch-details">
+                        <h4>3. Preprocessing & Encoding</h4>
+                        <p>Applies label encoders to categorical variables, using fallback routing to process corrupt data safely.</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-down arch-arrow"></i>
+
+                <!-- Node 4 -->
+                <div class="arch-node">
+                    <i class="fa-solid fa-scale-balanced arch-icon"></i>
+                    <div class="arch-details">
+                        <h4>4. StandardScaler Normalization</h4>
+                        <p>Scales numerical distributions to match training set variances, preventing coordinate bias.</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-down arch-arrow"></i>
+
+                <!-- Node 5 -->
+                <div class="arch-node" style="border-color: var(--accent-purple); box-shadow: var(--glow-purple);">
+                    <i class="fa-solid fa-brain arch-icon" style="color: var(--accent-purple);"></i>
+                    <div class="arch-details">
+                        <h4>5. Random Forest Core Classifier</h4>
+                        <p>Evaluates packets using an ensemble of 100 decision trees to determine intrusion probability.</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-down arch-arrow"></i>
+
+                <!-- Node 6 -->
+                <div class="arch-node">
+                    <i class="fa-solid fa-triangle-exclamation arch-icon"></i>
+                    <div class="arch-details">
+                        <h4>6. Anomaly Detection Alert</h4>
+                        <p>If risk levels exceed threshold limits, alerts route to SOC consoles for remediation.</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-down arch-arrow"></i>
+
+                <!-- Node 7 -->
+                <div class="arch-node">
+                    <i class="fa-solid fa-display arch-icon"></i>
+                    <div class="arch-details">
+                        <h4>7. Dashboard Consolidated View</h4>
+                        <p>Real-time analytics render logs and metrics visually on operations dashboards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Details Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px;">
+            <div class="card" style="margin-bottom: 0;">
+                <h3 class="card-title"><span><i class="fa-solid fa-terminal"></i> Component Descriptions</span></h3>
+                <div style="font-size: 0.95rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 15px;">
+                    <div>
+                        <strong style="color: var(--accent-cyan);">Ingestion Module</strong>
+                        <p style="margin-top: 4px;">Responsible for parsing raw socket headers into structured key-value maps matching NSL-KDD benchmark standards.</p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--accent-cyan);">Preprocessor Engine</strong>
+                        <p style="margin-top: 4px;">Converts string flags (e.g., protocol TCP, service HTTP) into integer indexes, and applies z-score standardization.</p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--accent-cyan);">Ensemble Router</strong>
+                        <p style="margin-top: 4px;">Executes concurrent evaluations across 100 decision trees. The average probability is calculated to make binary normal vs anomalous predictions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 0;">
+                <h3 class="card-title"><span><i class="fa-solid fa-shuffle"></i> Data Flow Explanation</span></h3>
+                <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.95rem;">
+                    Data moves sequentially through strict processing layers. A request entering the perimeter first hits the firewall parser, which extracts the 41-feature payload. 
+                </p>
+                <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.95rem;">
+                    Categorical encoding mapping parameters translate TCP/UDP details. Standard scaling normalizes values, ensuring source/destination bytes do not dwarf error ratios during Random Forest evaluations.
+                </p>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    Finally, the decision matrix determines classification metrics. Safe connections pass silently, while anomalous connection profiles trigger JSON payloads to alerts handlers.
+                </p>
+            </div>
+        </div>
+
+        <!-- Tech Stack section -->
+        <div class="card" style="margin-bottom: 0;">
+            <h3 class="card-title"><span><i class="fa-solid fa-code"></i> Technology Integrations Stack</span></h3>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">Core tools, frameworks, and libraries driving AnomalyDetect AI's intelligence and interface.</p>
+            
+            <div class="tech-grid">
+                <div class="tech-grid-item"><i class="fa-brands fa-python" style="color: var(--accent-cyan); margin-right: 8px;"></i> Python 3.10</div>
+                <div class="tech-grid-item"><i class="fa-solid fa-brain" style="color: var(--accent-cyan); margin-right: 8px;"></i> Scikit-Learn</div>
+                <div class="tech-grid-item"><i class="fa-solid fa-server" style="color: var(--accent-cyan); margin-right: 8px;"></i> Flask REST API</div>
+                <div class="tech-grid-item"><i class="fa-solid fa-gauge" style="color: var(--accent-cyan); margin-right: 8px;"></i> Streamlit</div>
+                <div class="tech-grid-item"><i class="fa-solid fa-code" style="color: var(--accent-cyan); margin-right: 8px;"></i> HTML5 / CSS3</div>
+                <div class="tech-grid-item"><i class="fa-brands fa-js" style="color: var(--accent-cyan); margin-right: 8px;"></i> JavaScript ES6</div>
+                <div class="tech-grid-item"><i class="fa-brands fa-docker" style="color: var(--accent-cyan); margin-right: 8px;"></i> Docker Container</div>
+                <div class="tech-grid-item"><i class="fa-solid fa-database" style="color: var(--accent-cyan); margin-right: 8px;"></i> Pandas & NumPy</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-text">
+                &copy; 2026 AnomalyDetect AI. Built for Academic and Portfolio submissions.
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="console.html">Console</a>
+                <a href="analytics.html">Analytics</a>
+                <a href="security_portal.html">Security Portal</a>
+                <a href="reports.html">Reports</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="docs.html">Docs</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

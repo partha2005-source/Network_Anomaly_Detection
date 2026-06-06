@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About AnomalyDetect AI | Intrusion Detection System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-shield-halved"></i> <span>ANOMALYDETECT</span> AI
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="console.html">Console</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="security_portal.html">Security Portal</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="architecture.html">Architecture</a></li>
+                    <li><a href="docs.html">Docs</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- About Content Section -->
+    <section>
+        <h2 class="section-title">About <span>AnomalyDetect</span> AI</h2>
+        <p class="section-subtitle">Deep dive into the operational paradigm, core project objectives, technologies used, and research team.</p>
+
+        <!-- Product Mission & Objectives -->
+        <div class="card">
+            <h3 class="card-title"><span><i class="fa-solid fa-shield-halved"></i> Product Mission & Objectives</span></h3>
+            <p style="margin-bottom: 15px; color: var(--text-secondary);">
+                As enterprise network backbones continue to expand, traditional rule-based firewalls have become increasingly ineffective at catching zero-day threats. AnomalyDetect AI solves this vulnerability by using statistical anomaly detection powered by Machine Learning. 
+            </p>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                The platform monitors connection logs, normalizes feature ranges, and evaluates payloads using an ensemble model containing 100 Decision Trees. It classifies connections into binary outcomes: safe normal traffic or anomalous intrusions requiring isolation.
+            </p>
+            <h4 style="color: var(--accent-cyan); margin-bottom: 10px;">Core Objectives:</h4>
+            <ul style="list-style: none; color: var(--text-secondary); display: flex; flex-direction: column; gap: 10px;">
+                <li><i class="fa-solid fa-check" style="color: var(--accent-cyan); margin-right: 8px;"></i> <strong>Zero-Day Visibility:</strong> Isolate threats that do not match existing static signature databases.</li>
+                <li><i class="fa-solid fa-check" style="color: var(--accent-cyan); margin-right: 8px;"></i> <strong>Low Latency Ingestion:</strong> Deliver threat assessments in under 15ms to protect operations under heavy traffic.</li>
+                <li><i class="fa-solid fa-check" style="color: var(--accent-cyan); margin-right: 8px;"></i> <strong>Automated Mitigation:</strong> Expose API hooks that allow immediate IP routing blocks for high-risk flags.</li>
+            </ul>
+        </div>
+
+        <!-- Attack Vector Profiles & Dataset -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px;">
+            <div class="card" style="margin-bottom: 0;">
+                <h3 class="card-title"><span><i class="fa-solid fa-skull-crossbones"></i> Vector Ingestion Profiles</span></h3>
+                <div style="font-size: 0.95rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 15px;">
+                    <div>
+                        <strong style="color: var(--accent-cyan);"><i class="fa-solid fa-cloud-bolt"></i> Denial of Service (DoS)</strong>
+                        <p style="margin-top: 4px;">Designed to overwhelm network resources. Commonly flagged by high connection frequencies (<code>count</code>) and high SYN error rates (<code>serror_rate</code>).</p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--accent-cyan);"><i class="fa-solid fa-magnifying-glass"></i> Probing Scans</strong>
+                        <p style="margin-top: 4px;">Reconnaissance scans scanning ports and discovering services. Characterized by high different service rates (<code>diff_srv_rate</code>).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 0;">
+                <h3 class="card-title"><span><i class="fa-solid fa-database"></i> NSL-KDD Curation Schema</span></h3>
+                <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.95rem;">
+                    The classification pipeline is trained and validated on the **NSL-KDD Dataset**, a curated benchmark developed by the Canadian Institute for Cybersecurity (CIC) to resolve duplicate record bias issues in the older KDD Cup 99 dataset.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <span class="tech-badge">43 Columns Schema</span>
+                    <span class="tech-badge">Categorical String Encoding</span>
+                    <span class="tech-badge">Zero Duplicate Bias</span>
+                    <span class="tech-badge">StandardScaler Normalized</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Information -->
+        <div class="card" style="margin-bottom: 40px;">
+            <h3 class="card-title"><span><i class="fa-solid fa-users"></i> Research & Development Team</span></h3>
+            <p style="color: var(--text-secondary); margin-bottom: 25px; font-size: 0.95rem;">The engineers and security researchers responsible for AnomalyDetect AI's intelligence and interface.</p>
+            
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fa-solid fa-user-shield"></i></div>
+                    <h4 class="team-name">Partha Sarathi</h4>
+                    <div class="team-role">Lead ML Architect</div>
+                    <p class="team-bio">Specializes in neural classification, telemetry parsing pipelines, and security analytics dashboards.</p>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h4 class="team-name">Alex Mercer</h4>
+                    <div class="team-role">Security Analyst</div>
+                    <p class="team-bio">Responsible for threat signature correlation mappings, risk modeling, and SOC alert feeds validation.</p>
+                </div>
+                <!-- Team Member 3 -->
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fa-solid fa-code"></i></div>
+                    <h4 class="team-name">Sarah Connor</h4>
+                    <div class="team-role">Frontend Engineer</div>
+                    <p class="team-bio">Engineered the glassmorphic layouts, animated console feeds, and responsive page connectivity.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Future Scope Timeline -->
+        <div class="card" style="margin-bottom: 40px;">
+            <h3 class="card-title"><span><i class="fa-solid fa-route"></i> Future Scope & Roadmap</span></h3>
+            <p style="color: var(--text-secondary); margin-bottom: 25px; font-size: 0.95rem;">Proposed milestones for expanding AnomalyDetect AI's defensive capabilities.</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot info"></div>
+                    <div class="timeline-content" style="padding: 15px 20px;">
+                        <h4 class="timeline-title" style="color: var(--accent-cyan); font-size: 1rem; margin-bottom: 5px;">Q3 2026 - Active PCAP Ingestion</h4>
+                        <p class="timeline-desc" style="font-size: 0.85rem;">Support raw packet capture stream ingestions directly from local network interfaces (Wireshark PCAP libraries Integration).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot info"></div>
+                    <div class="timeline-content" style="padding: 15px 20px;">
+                        <h4 class="timeline-title" style="color: var(--accent-cyan); font-size: 1rem; margin-bottom: 5px;">Q4 2026 - Deep Learning LSTM Models</h4>
+                        <p class="timeline-desc" style="font-size: 0.85rem;">Implement Recurrent Neural Networks (LSTM) to evaluate connection trends sequentially over time windows, capturing complex low-frequency threats.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot info"></div>
+                    <div class="timeline-content" style="padding: 15px 20px;">
+                        <h4 class="timeline-title" style="color: var(--accent-cyan); font-size: 1rem; margin-bottom: 5px;">Q1 2027 - Automated API Firewall Routing</h4>
+                        <p class="timeline-desc" style="font-size: 0.85rem;">Provide active integration scripts to immediately deploy isolated IP routing rules inside enterprise cloud boundaries (AWS, Cloudflare).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="card" id="contact" style="margin-bottom: 0;">
+            <h3 class="card-title"><span><i class="fa-solid fa-envelope"></i> Contact System Administrators</span></h3>
+            <p style="color: var(--text-secondary); margin-bottom: 25px; font-size: 0.95rem;">Submit queries, report false positives, or request custom model integrations using the portal below.</p>
+            
+            <div class="contact-grid">
+                <div style="font-size: 0.95rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 20px;">
+                    <div>
+                        <strong style="color: var(--accent-cyan);"><i class="fa-solid fa-building-columns"></i> Campus Labs</strong>
+                        <p style="margin-top: 4px;">Department of Cybersecurity & Machine Learning Engineering</p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--accent-cyan);"><i class="fa-solid fa-envelope-open-text"></i> Email Gateway</strong>
+                        <p style="margin-top: 4px;">support@anomaly-detect.local</p>
+                    </div>
+                </div>
+
+                <form id="about-contact-form">
+                    <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+                        <div class="form-group">
+                            <label for="contact-name">Full Name</label>
+                            <input type="text" id="contact-name" class="form-control" placeholder="Enter name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email Address</label>
+                            <input type="email" id="contact-email" class="form-control" placeholder="Enter email" required>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="contact-message">Inquiry Details</label>
+                        <textarea id="contact-message" class="form-control" rows="4" placeholder="Describe inquiry, false positive report or research details..." required style="resize:vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fa-solid fa-paper-plane"></i> Submit Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-text">
+                &copy; 2026 AnomalyDetect AI. Built for Academic and Portfolio submissions.
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="console.html">Console</a>
+                <a href="analytics.html">Analytics</a>
+                <a href="security_portal.html">Security Portal</a>
+                <a href="reports.html">Reports</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="docs.html">Docs</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

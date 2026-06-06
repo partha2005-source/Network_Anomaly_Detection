@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Analytics | AnomalyDetect AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-shield-halved"></i> <span>ANOMALYDETECT</span> AI
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="console.html">Console</a></li>
+                    <li><a href="analytics.html" class="active">Analytics</a></li>
+                    <li><a href="security_portal.html">Security Portal</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="architecture.html">Architecture</a></li>
+                    <li><a href="docs.html">Docs</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Analytics Dashboard -->
+    <section>
+        <h2 class="section-title">Security <span>Analytics</span> Dashboard</h2>
+        <p class="section-subtitle">Deep-dive into classifier performance metrics, feature contributions, and attack-type distributions.</p>
+
+        <!-- API Error Banner -->
+        <div id="analytics-error" class="status-indicator" style="display: none;">
+            <h3>⚠️ Backend API Offline</h3>
+            <p>Start the Flask API server (<code>python backend/api.py</code>) to load live performance metrics. Showing cached static data below.</p>
+        </div>
+
+        <!-- Detection Statistics -->
+        <div class="stats-container" style="margin-bottom: 50px;">
+            <div class="stat-card">
+                <div class="stat-number" data-target="125973">0</div>
+                <div class="stat-label">Training Records</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="22544">0</div>
+                <div class="stat-label">Test Records</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="41">0</div>
+                <div class="stat-label">Input Features</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="2">0</div>
+                <div class="stat-label">Output Classes</div>
+            </div>
+        </div>
+
+        <div id="analytics-container">
+            <!-- Attack Trends & ROC Curve Charts Row -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px;">
+                <!-- Attack Trends Line Chart -->
+                <div class="card" style="margin-bottom: 0;">
+                    <h3 class="card-title"><span><i class="fa-solid fa-chart-line"></i> Attack Inbound Trends (Past 24 Hours)</span></h3>
+                    <div style="width: 100%; height: 250px; display: flex; align-items: center; justify-content: center; background: rgba(5,8,17,0.5); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px;">
+                        <svg viewBox="0 0 500 200" width="100%" height="100%">
+                            <!-- Grid lines -->
+                            <line x1="40" y1="20" x2="480" y2="20" stroke="#1e293b" stroke-dasharray="2,2"/>
+                            <line x1="40" y1="70" x2="480" y2="70" stroke="#1e293b" stroke-dasharray="2,2"/>
+                            <line x1="40" y1="120" x2="480" y2="120" stroke="#1e293b" stroke-dasharray="2,2"/>
+                            <line x1="40" y1="170" x2="480" y2="170" stroke="#1e293b" stroke-width="1.5"/>
+                            
+                            <!-- Graph line -->
+                            <path d="M 40 160 Q 95 140 150 70 T 260 120 T 370 40 T 480 90" fill="none" stroke="var(--accent-cyan)" stroke-width="3" filter="drop-shadow(0 2px 4px rgba(0, 240, 255, 0.4))"/>
+                            <!-- Fill Area -->
+                            <path d="M 40 160 Q 95 140 150 70 T 260 120 T 370 40 T 480 90 L 480 170 L 40 170 Z" fill="rgba(0, 240, 255, 0.05)"/>
+                            
+                            <!-- Data points -->
+                            <circle cx="150" cy="70" r="5" fill="var(--accent-cyan)" stroke="#050811" stroke-width="2"/>
+                            <circle cx="370" cy="40" r="5" fill="var(--accent-cyan)" stroke="#050811" stroke-width="2"/>
+                            
+                            <!-- Axis Labels -->
+                            <text x="15" y="25" fill="var(--text-secondary)" font-size="10" font-family="monospace">100</text>
+                            <text x="15" y="75" fill="var(--text-secondary)" font-size="10" font-family="monospace">50</text>
+                            <text x="15" y="125" fill="var(--text-secondary)" font-size="10" font-family="monospace">20</text>
+                            <text x="15" y="175" fill="var(--text-secondary)" font-size="10" font-family="monospace">0</text>
+                            
+                            <text x="40" y="188" fill="var(--text-secondary)" font-size="9" font-family="monospace">00:00</text>
+                            <text x="150" y="188" fill="var(--text-secondary)" font-size="9" font-family="monospace">06:00</text>
+                            <text x="260" y="188" fill="var(--text-secondary)" font-size="9" font-family="monospace">12:00</text>
+                            <text x="370" y="188" fill="var(--text-secondary)" font-size="9" font-family="monospace">18:00</text>
+                            <text x="450" y="188" fill="var(--text-secondary)" font-size="9" font-family="monospace">Active</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- ROC Analysis Chart -->
+                <div class="card" style="margin-bottom: 0;">
+                    <h3 class="card-title"><span><i class="fa-solid fa-wave-square"></i> Receiver Operating Curve (ROC Analysis)</span></h3>
+                    <div style="width: 100%; height: 250px; display: flex; align-items: center; justify-content: center; background: rgba(5,8,17,0.5); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px;">
+                        <svg viewBox="0 0 500 200" width="100%" height="100%">
+                            <!-- Diagonal baseline -->
+                            <line x1="50" y1="170" x2="450" y2="20" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="4,4"/>
+                            
+                            <!-- Random Forest ROC Curve -->
+                            <path d="M 50 170 Q 60 40 450 20" fill="none" stroke="var(--accent-purple)" stroke-width="3" filter="drop-shadow(0 2px 4px rgba(138, 43, 226, 0.4))"/>
+                            <!-- Decision Tree ROC Curve -->
+                            <path d="M 50 170 Q 150 110 450 20" fill="none" stroke="var(--accent-cyan)" stroke-width="2"/>
+                            
+                            <!-- Legend -->
+                            <rect x="300" y="130" width="12" height="12" fill="var(--accent-purple)"/>
+                            <text x="320" y="141" fill="var(--text-primary)" font-size="10" font-family="monospace">Random Forest (AUC=0.97)</text>
+                            
+                            <rect x="300" y="150" width="12" height="12" fill="var(--accent-cyan)"/>
+                            <text x="320" y="161" fill="var(--text-primary)" font-size="10" font-family="monospace">Decision Tree (AUC=0.73)</text>
+                            
+                            <!-- Axes -->
+                            <line x1="50" y1="20" x2="50" y2="170" stroke="var(--border-color)" stroke-width="1.5"/>
+                            <line x1="50" y1="170" x2="450" y2="170" stroke="var(--border-color)" stroke-width="1.5"/>
+                            
+                            <!-- Labels -->
+                            <text x="18" y="100" fill="var(--text-secondary)" font-size="9" transform="rotate(-90 18 100)" font-family="monospace">True Positive Rate</text>
+                            <text x="210" y="188" fill="var(--text-secondary)" font-size="9" font-family="monospace">False Positive Rate</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Comparison Table -->
+            <div class="card">
+                <h3 class="card-title"><span><i class="fa-solid fa-scale-balanced"></i> Classifier Performance Comparison</span></h3>
+                <div class="table-responsive">
+                    <table class="cyber-table">
+                        <thead>
+                            <tr>
+                                <th>Evaluation Metric</th>
+                                <th>Decision Tree Classifier</th>
+                                <th>Random Forest Ensemble (100 Trees)</th>
+                                <th>Classifier Lead</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="fa-solid fa-bullseye" style="color: var(--accent-cyan);"></i> Accuracy Rating</td>
+                                <td id="dt-acc">75.62%</td>
+                                <td id="rf-acc">76.40%</td>
+                                <td><span class="badge badge-success">Random Forest (+0.78%)</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-crosshairs" style="color: var(--accent-cyan);"></i> Precision Score</td>
+                                <td id="dt-prec">96.54%</td>
+                                <td id="rf-prec">96.66%</td>
+                                <td><span class="badge badge-success">Random Forest (+0.12%)</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-satellite-dish" style="color: var(--accent-cyan);"></i> Recall Capture</td>
+                                <td id="dt-rec">59.29%</td>
+                                <td id="rf-rec">60.64%</td>
+                                <td><span class="badge badge-success">Random Forest (+1.35%)</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-chart-bar" style="color: var(--accent-cyan);"></i> F1 Performance Score</td>
+                                <td id="dt-f1">73.46%</td>
+                                <td id="rf-f1">74.53%</td>
+                                <td><span class="badge badge-success">Random Forest (+1.07%)</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-wave-square" style="color: var(--accent-cyan);"></i> ROC-AUC Boundary</td>
+                                <td id="dt-auc">72.98%</td>
+                                <td id="rf-auc">96.99%</td>
+                                <td><span class="badge badge-success">Random Forest (+24.01%)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Feature Importance & Confusion Matrix Section -->
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; margin-bottom: 40px;">
+                <!-- Feature Importances SVG -->
+                <div class="card" style="margin-bottom: 0;">
+                    <h3 class="card-title"><span><i class="fa-solid fa-ranking-star"></i> Top Feature Importances (Random Forest)</span></h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9rem;">
+                        Variables ranked by Mean Decrease in Impurity (MDI). Hover bars to inspect weight profiles.
+                    </p>
+                    
+                    <div style="background: rgba(5,8,17,0.5); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color);">
+                        <svg viewBox="0 0 400 240" width="100%" height="100%">
+                            <!-- Bar 1 -->
+                            <text x="10" y="25" fill="var(--text-primary)" font-size="9" font-family="monospace">dst_host_serror_rate</text>
+                            <rect class="analytics-bar" data-name="dst_host_serror_rate" data-val="0.1842" x="130" y="15" width="200" height="14" fill="var(--accent-cyan)" rx="2" style="cursor:pointer;"/>
+                            <text x="340" y="25" fill="var(--accent-cyan)" font-size="9" font-family="monospace">0.1842</text>
+
+                            <!-- Bar 2 -->
+                            <text x="10" y="45" fill="var(--text-primary)" font-size="9" font-family="monospace">serror_rate</text>
+                            <rect class="analytics-bar" data-name="serror_rate" data-val="0.1356" x="130" y="35" width="147" height="14" fill="var(--accent-cyan)" rx="2" style="cursor:pointer;"/>
+                            <text x="290" y="45" fill="var(--accent-cyan)" font-size="9" font-family="monospace">0.1356</text>
+
+                            <!-- Bar 3 -->
+                            <text x="10" y="65" fill="var(--text-primary)" font-size="9" font-family="monospace">flag</text>
+                            <rect class="analytics-bar" data-name="flag" data-val="0.1108" x="130" y="55" width="120" height="14" fill="var(--accent-cyan)" rx="2" style="cursor:pointer;"/>
+                            <text x="260" y="65" fill="var(--accent-cyan)" font-size="9" font-family="monospace">0.1108</text>
+
+                            <!-- Bar 4 -->
+                            <text x="10" y="85" fill="var(--text-primary)" font-size="9" font-family="monospace">src_bytes</text>
+                            <rect class="analytics-bar" data-name="src_bytes" data-val="0.0821" x="130" y="75" width="89" height="14" fill="var(--accent-cyan)" rx="2" style="cursor:pointer;"/>
+                            <text x="230" y="85" fill="var(--accent-cyan)" font-size="9" font-family="monospace">0.0821</text>
+
+                            <!-- Bar 5 -->
+                            <text x="10" y="105" fill="var(--text-primary)" font-size="9" font-family="monospace">dst_host_same_srv</text>
+                            <rect class="analytics-bar" data-name="dst_host_same_srv_rate" data-val="0.0715" x="130" y="95" width="77" height="14" fill="var(--accent-cyan)" rx="2" style="cursor:pointer;"/>
+                            <text x="220" y="105" fill="var(--accent-cyan)" font-size="9" font-family="monospace">0.0715</text>
+
+                            <!-- Bar 6 -->
+                            <text x="10" y="125" fill="var(--text-primary)" font-size="9" font-family="monospace">service</text>
+                            <rect class="analytics-bar" data-name="service" data-val="0.0634" x="130" y="115" width="68" height="14" fill="var(--accent-cyan)" rx="2" style="cursor:pointer;"/>
+                            <text x="210" y="125" fill="var(--accent-cyan)" font-size="9" font-family="monospace">0.0634</text>
+
+                            <!-- Bar 7 -->
+                            <text x="10" y="145" fill="var(--text-primary)" font-size="9" font-family="monospace">same_srv_rate</text>
+                            <rect class="analytics-bar" data-name="same_srv_rate" data-val="0.0587" x="130" y="135" width="63" height="14" fill="var(--accent-cyan)" rx="2" style="cursor:pointer;"/>
+                            <text x="200" y="145" fill="var(--accent-cyan)" font-size="9" font-family="monospace">0.0587</text>
+
+                            <!-- Bar 8 -->
+                            <text x="10" y="165" fill="var(--text-primary)" font-size="9" font-family="monospace">logged_in</text>
+                            <rect class="analytics-bar" data-name="logged_in" data-val="0.0473" x="130" y="155" width="51" height="14" fill="var(--accent-cyan)" rx="2" style="cursor:pointer;"/>
+                            <text x="190" y="165" fill="var(--accent-cyan)" font-size="9" font-family="monospace">0.0473</text>
+
+                            <!-- Bar 9 -->
+                            <text x="10" y="185" fill="var(--text-primary)" font-size="9" font-family="monospace">dst_bytes</text>
+                            <rect class="analytics-bar" data-name="dst_bytes" data-val="0.0391" x="130" y="175" width="42" height="14" fill="var(--accent-cyan)" rx="2" style="cursor:pointer;"/>
+                            <text x="180" y="185" fill="var(--accent-cyan)" font-size="9" font-family="monospace">0.0391</text>
+
+                            <!-- Bar 10 -->
+                            <text x="10" y="205" fill="var(--text-primary)" font-size="9" font-family="monospace">count</text>
+                            <rect class="analytics-bar" data-name="count" data-val="0.0282" x="130" y="195" width="30" height="14" fill="var(--accent-cyan)" rx="2" style="cursor:pointer;"/>
+                            <text x="170" y="205" fill="var(--accent-cyan)" font-size="9" font-family="monospace">0.0282</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Confusion Matrix Section -->
+                <div class="card" style="margin-bottom: 0;">
+                    <h3 class="card-title"><span><i class="fa-solid fa-table-cells"></i> Confusion Matrix (Ensemble Model)</span></h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9rem;">
+                        Model outputs mapping on the 22,544-record validation partition.
+                    </p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: center;">
+                        <div style="background: rgba(57, 255, 20, 0.06); border: 1px solid rgba(57, 255, 20, 0.25); border-radius: 8px; padding: 22px;">
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--cyber-green);">9,518</div>
+                            <div style="font-size: 0.85rem; color: var(--text-primary); margin-top: 5px; font-weight:600;">True Negatives (TN)</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Normal traffic verified ✓</div>
+                        </div>
+                        <div style="background: rgba(255, 46, 147, 0.06); border: 1px solid rgba(255, 46, 147, 0.25); border-radius: 8px; padding: 22px;">
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--cyber-red);">435</div>
+                            <div style="font-size: 0.85rem; color: var(--text-primary); margin-top: 5px; font-weight:600;">False Positives (FP)</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Normal flagged as Anomaly ✗</div>
+                        </div>
+                        <div style="background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 8px; padding: 22px;">
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--cyber-orange);">4,886</div>
+                            <div style="font-size: 0.85rem; color: var(--text-primary); margin-top: 5px; font-weight:600;">False Negatives (FN)</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Anomaly flagged as Normal ✗</div>
+                        </div>
+                        <div style="background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.25); border-radius: 8px; padding: 22px;">
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--accent-cyan);">7,705</div>
+                            <div style="font-size: 0.85rem; color: var(--text-primary); margin-top: 5px; font-weight:600;">True Positives (TP)</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Anomaly isolated ✓</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attack Distribution Section -->
+            <div class="card" style="margin-bottom: 0;">
+                <h3 class="card-title"><span><i class="fa-solid fa-skull-crossbones"></i> NSL-KDD Ingested Threat Vectors Schema</span></h3>
+                <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">
+                    The training set contains 4 primary attack families alongside normal traffic. Our binary classifier labels all attacks as "Anomalous".
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+                    <div class="feature-card" style="padding: 25px 20px;">
+                        <i class="fa-solid fa-cloud-bolt feature-icon" style="font-size: 1.8rem; margin-bottom: 15px;"></i>
+                        <h3 class="feature-title" style="font-size: 1.15rem;">DoS Attacks</h3>
+                        <p class="feature-desc" style="font-size: 0.85rem;">45,927 records (Neptune, Smurf, Land). Floods targets with traffic to restrict access.</p>
+                    </div>
+                    <div class="feature-card" style="padding: 25px 20px;">
+                        <i class="fa-solid fa-magnifying-glass feature-icon" style="font-size: 1.8rem; margin-bottom: 15px;"></i>
+                        <h3 class="feature-title" style="font-size: 1.15rem;">Probe Scans</h3>
+                        <p class="feature-desc" style="font-size: 0.85rem;">11,656 records (IPsweep, Portsweep, Nmap). Reconnaissance scans targeting open service ports.</p>
+                    </div>
+                    <div class="feature-card" style="padding: 25px 20px;">
+                        <i class="fa-solid fa-user-secret feature-icon" style="font-size: 1.8rem; margin-bottom: 15px;"></i>
+                        <h3 class="feature-title" style="font-size: 1.15rem;">R2L Intrusion</h3>
+                        <p class="feature-desc" style="font-size: 0.85rem;">995 records (Guess_Password, FTP_Write). Unauthorized remote access targeting credentials.</p>
+                    </div>
+                    <div class="feature-card" style="padding: 25px 20px;">
+                        <i class="fa-solid fa-terminal feature-icon" style="font-size: 1.8rem; margin-bottom: 15px;"></i>
+                        <h3 class="feature-title" style="font-size: 1.15rem;">U2R Escalations</h3>
+                        <p class="feature-desc" style="font-size: 0.85rem;">52 records (Buffer_Overflow, Rootkit). Privilege escalation actions to gain administrative root controls.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-text">
+                &copy; 2026 AnomalyDetect AI. Built for Academic and Portfolio submissions.
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="console.html">Console</a>
+                <a href="analytics.html">Analytics</a>
+                <a href="security_portal.html">Security Portal</a>
+                <a href="reports.html">Reports</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="docs.html">Docs</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

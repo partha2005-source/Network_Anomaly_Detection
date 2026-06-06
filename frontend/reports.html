@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports Center | AnomalyDetect AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-shield-halved"></i> <span>ANOMALYDETECT</span> AI
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="console.html">Console</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="security_portal.html">Security Portal</a></li>
+                    <li><a href="reports.html" class="active">Reports</a></li>
+                    <li><a href="architecture.html">Architecture</a></li>
+                    <li><a href="docs.html">Docs</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Reports Section -->
+    <section>
+        <h2 class="section-title">Reports <span>Center</span></h2>
+        <p class="section-subtitle">Download executive summaries, export performance metrics, and review archived audit trails.</p>
+
+        <!-- PDF Export Options Row -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 15px; flex-wrap: wrap;">
+            <div style="font-family: 'Space Mono', monospace; font-size: 0.95rem; color: var(--text-secondary);">
+                STATUS: <span style="color: var(--cyber-green); font-weight: 700;"><i class="fa-solid fa-circle-check"></i> AUDIT RECORDS INDEXED</span>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <button id="btn-export-all" class="btn btn-secondary"><i class="fa-solid fa-file-export"></i> Export All Logs (JSON)</button>
+            </div>
+        </div>
+
+        <!-- Download Cards Grid -->
+        <div class="reports-grid" style="margin-bottom: 50px;">
+            <!-- Report 1 -->
+            <div class="report-card">
+                <div class="report-header">
+                    <i class="fa-solid fa-file-shield report-icon"></i>
+                    <span class="report-meta">PDF / 4.2 MB</span>
+                </div>
+                <div>
+                    <h4 class="report-title">Monthly Security Audit</h4>
+                    <p class="report-desc">Comprehensive analysis of network traffic anomalies, blocked DOS floods, and IP isolation counts recorded last month.</p>
+                </div>
+                <button class="btn btn-primary btn-report-download" data-report="monthly_security_audit">
+                    <i class="fa-solid fa-download"></i> Download Report
+                </button>
+            </div>
+
+            <!-- Report 2 -->
+            <div class="report-card">
+                <div class="report-header">
+                    <i class="fa-solid fa-chart-line report-icon"></i>
+                    <span class="report-meta">PDF / 2.8 MB</span>
+                </div>
+                <div>
+                    <h4 class="report-title">Model Performance Report</h4>
+                    <p class="report-desc">Details training benchmarks, precision-recall boundaries, feature weight evaluations, and comparison metrics against baseline algorithms.</p>
+                </div>
+                <button class="btn btn-primary btn-report-download" data-report="model_performance_report">
+                    <i class="fa-solid fa-download"></i> Download Report
+                </button>
+            </div>
+
+            <!-- Report 3 -->
+            <div class="report-card">
+                <div class="report-header">
+                    <i class="fa-solid fa-diagram-next report-icon"></i>
+                    <span class="report-meta">PDF / 5.1 MB</span>
+                </div>
+                <div>
+                    <h4 class="report-title">Network Penetration Log</h4>
+                    <p class="report-desc">Full transcript of simulated probe sweeps, remote exploits, and escalations run against the Random Forest boundary controls.</p>
+                </div>
+                <button class="btn btn-primary btn-report-download" data-report="network_pen_log">
+                    <i class="fa-solid fa-download"></i> Download Report
+                </button>
+            </div>
+        </div>
+
+        <!-- History/Archive Table -->
+        <div class="card" style="margin-bottom: 0;">
+            <div class="card-title" style="flex-wrap: wrap; gap: 15px;">
+                <span><i class="fa-solid fa-box-archive"></i> Archive & Historical Audit Log</span>
+                <div style="position: relative;">
+                    <input type="text" id="report-search" class="form-control" placeholder="Search archive logs..." style="padding: 6px 12px; font-size: 0.85rem; width: 220px;">
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="cyber-table">
+                    <thead>
+                        <tr>
+                            <th>Report Identifier</th>
+                            <th>Compiled Date</th>
+                            <th>Records Evaluated</th>
+                            <th>Anomalies Found</th>
+                            <th>Integrity Seal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>SEC-AUDIT-2026-05</strong></td>
+                            <td>2026-06-01</td>
+                            <td>124,801</td>
+                            <td>412</td>
+                            <td><code style="color: var(--accent-cyan);">SHA-256: d5f2e8</code></td>
+                            <td><button class="btn btn-secondary btn-sm btn-report-download" data-report="SEC-AUDIT-2026-05"><i class="fa-solid fa-download"></i> PDF</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MODEL-EVAL-v1.4</strong></td>
+                            <td>2026-05-18</td>
+                            <td>22,544</td>
+                            <td>8,140</td>
+                            <td><code style="color: var(--accent-cyan);">SHA-256: 8a7fbc</code></td>
+                            <td><button class="btn btn-secondary btn-sm btn-report-download" data-report="MODEL-EVAL-v1.4"><i class="fa-solid fa-download"></i> PDF</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>PEN-TEST-2026-04</strong></td>
+                            <td>2026-04-20</td>
+                            <td>15,820</td>
+                            <td>1,249</td>
+                            <td><code style="color: var(--accent-cyan);">SHA-256: 3c9e2b</code></td>
+                            <td><button class="btn btn-secondary btn-sm btn-report-download" data-report="PEN-TEST-2026-04"><i class="fa-solid fa-download"></i> PDF</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>SEC-AUDIT-2026-04</strong></td>
+                            <td>2026-04-01</td>
+                            <td>98,401</td>
+                            <td>308</td>
+                            <td><code style="color: var(--accent-cyan);">SHA-256: 4a2f8c</code></td>
+                            <td><button class="btn btn-secondary btn-sm btn-report-download" data-report="SEC-AUDIT-2026-04"><i class="fa-solid fa-download"></i> PDF</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MODEL-EVAL-v1.3</strong></td>
+                            <td>2026-03-12</td>
+                            <td>22,544</td>
+                            <td>8,140</td>
+                            <td><code style="color: var(--accent-cyan);">SHA-256: 9e3f1a</code></td>
+                            <td><button class="btn btn-secondary btn-sm btn-report-download" data-report="MODEL-EVAL-v1.3"><i class="fa-solid fa-download"></i> PDF</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-text">
+                &copy; 2026 AnomalyDetect AI. Built for Academic and Portfolio submissions.
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="console.html">Console</a>
+                <a href="analytics.html">Analytics</a>
+                <a href="security_portal.html">Security Portal</a>
+                <a href="reports.html">Reports</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="docs.html">Docs</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

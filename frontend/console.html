@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations Console | AnomalyDetect AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-shield-halved"></i> <span>ANOMALYDETECT</span> AI
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="console.html" class="active">Console</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="security_portal.html">Security Portal</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="architecture.html">Architecture</a></li>
+                    <li><a href="docs.html">Docs</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Console Section -->
+    <section>
+        <h2 class="section-title">Network Ingestion <span>Console</span></h2>
+        <p class="section-subtitle">Examine packet telemetry attributes and monitor system health boundaries in real-time.</p>
+
+        <!-- API Connection Status Bar -->
+        <div class="card" style="padding: 15px 20px; margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between; border-left: 4px solid var(--accent-cyan);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span id="api-status-dot" style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background-color: #94a3b8;"></span>
+                <span id="api-status-text" style="font-weight: 600; font-size: 0.95rem; font-family: 'Space Mono', monospace;">CHECKING BACKEND API CONNECTION...</span>
+            </div>
+            <a href="http://127.0.0.1:5000/status" target="_blank" class="btn btn-secondary btn-sm" style="font-family: 'Space Mono', monospace; font-size: 0.8rem;">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> /status API
+            </a>
+        </div>
+
+        <!-- KPI Summary row -->
+        <div class="stats-container" style="margin-bottom: 40px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="stat-card" style="padding: 20px;">
+                <div class="stat-number" id="total-audited-val" style="font-size: 2rem;">24,801</div>
+                <div class="stat-label" style="font-size: 0.8rem;">Sessions Audited</div>
+            </div>
+            <div class="stat-card" style="padding: 20px;">
+                <div class="stat-number" id="threat-count-val" style="font-size: 2rem; color: var(--cyber-red); text-shadow: var(--glow-red);">12</div>
+                <div class="stat-label" style="font-size: 0.8rem;">Threats Logged</div>
+            </div>
+            <div class="stat-card" style="padding: 20px;">
+                <div class="stat-number" style="font-size: 2rem; color: var(--cyber-green); text-shadow: var(--glow-green);">99.98%</div>
+                <div class="stat-label" style="font-size: 0.8rem;">Uptime Ingestion</div>
+            </div>
+            <div class="stat-card" style="padding: 20px;">
+                <div class="stat-number" style="font-size: 2rem; color: var(--accent-purple); text-shadow: var(--glow-purple);">1,482</div>
+                <div class="stat-label" style="font-size: 0.8rem;">Active Devices</div>
+            </div>
+        </div>
+
+        <!-- Telemetry Log and Control Console -->
+        <div class="card" style="margin-bottom: 40px;">
+            <div class="card-title">
+                <span><i class="fa-solid fa-receipt"></i> Real-time Ingestion Stream</span>
+                <button id="log-toggle-btn" class="btn btn-secondary btn-sm"><i class="fa-solid fa-pause"></i> Pause Stream</button>
+            </div>
+            <div id="console-log-box" class="console-log-box">
+                <!-- Log entries will stream here via app.js -->
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: -10px;">
+                <i class="fa-solid fa-info-circle"></i> Showing active TCP/UDP connection requests passing through port interfaces. Anomalies detected by Random Forest will be highlighted in orange/red.
+            </p>
+        </div>
+
+        <!-- Main Form & Prediction Column -->
+        <div class="dashboard-grid">
+            <!-- Profiler Form Card -->
+            <div class="card" style="margin-bottom: 0;">
+                <h3 class="card-title"><span><i class="fa-solid fa-sliders"></i> Connection Telemetry Profiler</span></h3>
+                
+                <!-- Presets selection container -->
+                <div class="presets-container">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); align-self: center; margin-right: 8px;">MOCK ATTACK PRESETS:</span>
+                    <button class="btn-preset" data-preset="normal"><i class="fa-solid fa-circle-check" style="color: var(--cyber-green);"></i> Normal Web (HTTP)</button>
+                    <button class="btn-preset" data-preset="syn_flood"><i class="fa-solid fa-circle-radiation" style="color: var(--cyber-red);"></i> SYN Flood</button>
+                    <button class="btn-preset" data-preset="port_sweep"><i class="fa-solid fa-circle-exclamation" style="color: var(--cyber-orange);"></i> Portsweep Probe</button>
+                    <button class="btn-preset" data-preset="clear"><i class="fa-solid fa-trash-can"></i> Reset Form</button>
+                </div>
+
+                <form id="anomaly-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="duration">Duration (seconds)</label>
+                            <input type="number" id="duration" class="form-control" value="0" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="protocol_type">Protocol Type</label>
+                            <select id="protocol_type" class="form-control">
+                                <option value="tcp">TCP</option>
+                                <option value="udp">UDP</option>
+                                <option value="icmp">ICMP</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Network Service</label>
+                            <select id="service" class="form-control">
+                                <option value="http">http (Web)</option>
+                                <option value="private">private (Hidden)</option>
+                                <option value="domain">domain (DNS)</option>
+                                <option value="smtp">smtp (Mail)</option>
+                                <option value="ftp_data">ftp_data (File Transfer)</option>
+                                <option value="other">other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="flag">Connection Flag</label>
+                            <select id="flag" class="form-control">
+                                <option value="SF">SF (Standard Finish)</option>
+                                <option value="S0">S0 (Syn request, no response)</option>
+                                <option value="REJ">REJ (Rejected connection)</option>
+                                <option value="RSTR">RSTR (Reset by responder)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="src_bytes">Source Bytes</label>
+                            <input type="number" id="src_bytes" class="form-control" value="0" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dst_bytes">Destination Bytes</label>
+                            <input type="number" id="dst_bytes" class="form-control" value="0" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="land">Land Indicator</label>
+                            <select id="land" class="form-control">
+                                <option value="0">0 (Normal IP Route)</option>
+                                <option value="1">1 (Spoofed Self Loopback)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="wrong_fragment">Wrong Fragment Count</label>
+                            <input type="number" id="wrong_fragment" class="form-control" value="0" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="count">Connections in Window</label>
+                            <input type="number" id="count" class="form-control" value="1" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="srv_count">Server Connections in Window</label>
+                            <input type="number" id="srv_count" class="form-control" value="1" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="serror_rate">SYN Error Rate</label>
+                            <input type="number" id="serror_rate" class="form-control" value="0.00" min="0.00" max="1.00" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="srv_serror_rate">Server SYN Error Rate</label>
+                            <input type="number" id="srv_serror_rate" class="form-control" value="0.00" min="0.00" max="1.00" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="same_srv_rate">Same Service Rate</label>
+                            <input type="number" id="same_srv_rate" class="form-control" value="1.00" min="0.00" max="1.00" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="diff_srv_rate">Different Service Rate</label>
+                            <input type="number" id="diff_srv_rate" class="form-control" value="0.00" min="0.00" max="1.00" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dst_host_srv_count">Dest Host Srv Count</label>
+                            <input type="number" id="dst_host_srv_count" class="form-control" value="1" min="0" max="255" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dst_host_same_srv_rate">Dest Host Same Srv Rate</label>
+                            <input type="number" id="dst_host_same_srv_rate" class="form-control" value="1.00" min="0.00" max="1.00" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fa-solid fa-shield-virus"></i> Execute Packet Threat Audit</button>
+                </form>
+            </div>
+
+            <!-- Diagnostics Outputs Column -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                <div class="card" style="margin-bottom: 0;">
+                    <h3 class="card-title"><span><i class="fa-solid fa-heartbeat"></i> Health Monitors</span></h3>
+                    <div class="health-widget">
+                        <span class="health-label"><i class="fa-solid fa-server"></i> API Gateway</span>
+                        <span class="health-value" style="color: var(--cyber-green);">ONLINE</span>
+                    </div>
+                    <div class="health-widget">
+                        <span class="health-label"><i class="fa-solid fa-brain"></i> Classifier Core</span>
+                        <span class="health-value" style="color: var(--cyber-green);">READY</span>
+                    </div>
+                    <div class="health-widget">
+                        <span class="health-label"><i class="fa-solid fa-memory"></i> Thread Memory</span>
+                        <span class="health-value">12.4 GB</span>
+                    </div>
+                    <div class="health-widget">
+                        <span class="health-label"><i class="fa-solid fa-microchip"></i> CPU Utilization</span>
+                        <span class="health-value">14.2%</span>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom: 0; flex-grow: 1;">
+                    <h3 class="card-title"><span><i class="fa-solid fa-flask"></i> Diagnostic Outcome</span></h3>
+                    <div id="prediction-result" class="status-indicator" style="display: none;">
+                        <!-- Populate dynamically -->
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                        Load a preset profile or manually modify parameters to evaluate connection metrics using the Random Forest boundary classifier.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-text">
+                &copy; 2026 AnomalyDetect AI. Built for Academic and Portfolio submissions.
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="console.html">Console</a>
+                <a href="analytics.html">Analytics</a>
+                <a href="security_portal.html">Security Portal</a>
+                <a href="reports.html">Reports</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="docs.html">Docs</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

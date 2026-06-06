@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation | AnomalyDetect AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-shield-halved"></i> <span>ANOMALYDETECT</span> AI
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="console.html">Console</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="security_portal.html">Security Portal</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="architecture.html">Architecture</a></li>
+                    <li><a href="docs.html" class="active">Docs</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Docs Workspace -->
+    <section>
+        <h2 class="section-title">Project <span>Documentation</span></h2>
+        <p class="section-subtitle">Developer manuals, installation instructions, API references, and frequently asked questions.</p>
+
+        <div class="dual-layout">
+            <!-- Left Sidebar Navigation Anchor Menu -->
+            <aside class="sidebar-menu">
+                <ul>
+                    <li><a href="#install" class="active"><i class="fa-solid fa-download"></i> Installation</a></li>
+                    <li><a href="#usage"><i class="fa-solid fa-terminal"></i> Usage Guide</a></li>
+                    <li><a href="#dataset"><i class="fa-solid fa-database"></i> Dataset Info</a></li>
+                    <li><a href="#api"><i class="fa-solid fa-code"></i> API Endpoints</a></li>
+                    <li><a href="#deploy"><i class="fa-solid fa-cloud-arrow-up"></i> Deployment</a></li>
+                    <li><a href="#faq"><i class="fa-solid fa-circle-question"></i> FAQs</a></li>
+                </ul>
+            </aside>
+
+            <!-- Right Content Panels -->
+            <div class="docs-content">
+                <!-- Section 1: Installation -->
+                <div class="card" id="install">
+                    <h3 class="card-title"><span><i class="fa-solid fa-download"></i> Installation Guide</span></h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 15px;">
+                        Follow these instructions to clone the repository and initialize the Python virtual environment on your local server.
+                    </p>
+                    
+                    <h4 style="color: var(--accent-cyan); margin-bottom: 8px; font-size: 1rem;">1. Clone and Navigate</h4>
+                    <div class="code-container">
+                        <button class="code-copy-btn">Copy</button>
+                        <pre><code>git clone https://github.com/your-portfolio/anomaly-detect-ai.git
+cd anomaly-detect-ai</code></pre>
+                    </div>
+
+                    <h4 style="color: var(--accent-cyan); margin-bottom: 8px; font-size: 1rem; margin-top: 20px;">2. Setup Python Dependencies</h4>
+                    <div class="code-container">
+                        <button class="code-copy-btn">Copy</button>
+                        <pre><code>python -m venv venv
+# On Windows powershell:
+.\venv\Scripts\Activate.ps1
+# Install dependencies:
+pip install -r requirements.txt</code></pre>
+                    </div>
+
+                    <h4 style="color: var(--accent-cyan); margin-bottom: 8px; font-size: 1rem; margin-top: 20px;">3. Start Flask REST API</h4>
+                    <div class="code-container">
+                        <button class="code-copy-btn">Copy</button>
+                        <pre><code>python backend/api.py</code></pre>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 10px;">
+                        The API server will listen on <code>http://127.0.0.1:5000/</code>. Once launched, the Operations Console will automatically show online sync statuses.
+                    </p>
+                </div>
+
+                <!-- Section 2: Usage Guide -->
+                <div class="card" id="usage">
+                    <h3 class="card-title"><span><i class="fa-solid fa-terminal"></i> Ingestion Usage Guide</span></h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 15px;">
+                        AnomalyDetect AI supports dynamic packet audits through the frontend Console. Follow these operational steps to test connections:
+                    </p>
+                    <ol style="color: var(--text-secondary); margin-left: 20px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.95rem;">
+                        <li>Navigate to the <a href="console.html" style="color: var(--accent-cyan); text-decoration: none;">Operations Console</a> page.</li>
+                        <li>Review the Ingestion status bar to confirm backend API connectivity is active.</li>
+                        <li>Click on preset profile buttons (such as "SYN Flood" or "Portsweep") to load test packet parameters immediately.</li>
+                        <li>Click "Execute Packet Threat Audit" to send connection flags to the model. Anomaly probability scores and security remediation guidance will display in the outcome block.</li>
+                    </ol>
+                </div>
+
+                <!-- Section 3: Dataset Information -->
+                <div class="card" id="dataset">
+                    <h3 class="card-title"><span><i class="fa-solid fa-database"></i> NSL-KDD Dataset Curation</span></h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 15px;">
+                        The system is validated on the benchmark **NSL-KDD dataset**, curated by the Canadian Institute for Cybersecurity to resolve structural redundancies in the older KDD Cup 99 dataset.
+                    </p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+                        <span class="tech-badge">125,973 Train Rows</span>
+                        <span class="tech-badge">22,544 Test Rows</span>
+                        <span class="tech-badge">41 Feature Columns</span>
+                        <span class="tech-badge">Binary Classes</span>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Features capture packet metrics across three primary vectors: basic IP header attributes (protocol type, duration), session content parameters (failed logins, shell controls), and host traffic rates (SYN error rates, service densities measured in sliding windows).
+                    </p>
+                </div>
+
+                <!-- Section 4: API References -->
+                <div class="card" id="api">
+                    <h3 class="card-title"><span><i class="fa-solid fa-code"></i> API Endpoint References</span></h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 15px;">
+                        The Flask server (<code>backend/api.py</code>) exposes REST endpoints. Below is the API schema:
+                    </p>
+
+                    <div class="table-responsive">
+                        <table class="cyber-table" style="font-size: 0.85rem;">
+                            <thead>
+                                <tr>
+                                    <th>Endpoint</th>
+                                    <th>Method</th>
+                                    <th>Request / Response Schema</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>/predict</code></td>
+                                    <td><span class="badge badge-info">POST</span></td>
+                                    <td><code>JSON schema inputs / yields prediction_code, probability, timestamp</code></td>
+                                    <td>Analyzes packet metrics and returns intrusion probabilities.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/performance</code></td>
+                                    <td><span class="badge badge-success">GET</span></td>
+                                    <td><code>Returns accuracy, precision, recall, f1, auc benchmarks</code></td>
+                                    <td>Exposes training metric benchmarks for Decision Tree and Random Forest classifiers.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/status</code></td>
+                                    <td><span class="badge badge-success">GET</span></td>
+                                    <td><code>Returns {"status": "online", "model_loaded": true}</code></td>
+                                    <td>Returns API health state parameters.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 5: Deployment Guide -->
+                <div class="card" id="deploy">
+                    <h3 class="card-title"><span><i class="fa-solid fa-cloud-arrow-up"></i> Production Deployment</span></h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 15px;">
+                        Deployment options for packaging AnomalyDetect AI into containerized instances:
+                    </p>
+                    
+                    <h4 style="color: var(--accent-cyan); margin-bottom: 8px; font-size: 1rem;">Docker Containerization</h4>
+                    <div class="code-container">
+                        <button class="code-copy-btn">Copy</button>
+                        <pre><code># Build container image:
+docker build -t anomaly-detect-ai:latest .
+
+# Spin up instance exposing ports:
+docker run -d -p 5000:5000 anomaly-detect-ai:latest</code></pre>
+                    </div>
+                </div>
+
+                <!-- Section 6: FAQs -->
+                <div class="card" id="faq" style="margin-bottom: 0;">
+                    <h3 class="card-title"><span><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions</span></h3>
+                    
+                    <!-- Accordion block -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>How does Random Forest compare against standard Decision Trees?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            Standard Decision Trees construct single logic paths, resulting in overfitting. Random Forest builds 100 separate trees using feature bagging and aggregates their inferences to deliver a robust, generalized ROC boundary of 0.97.
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>Which features are most critical in predicting anomalies?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            Feature importance audits identify <code>dst_host_serror_rate</code> (destination host SYN error rate) and <code>serror_rate</code> (SYN error rate) as the highest contributors. These variables immediately highlight TCP handshake discrepancies indicative of DoS floods.
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>Can the system isolate zero-day intrusions?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            Yes. By training models on connection behavior metrics (such as protocol service variance ratios and rate counters) instead of static byte hashes, the classifier identifies abnormal behaviors typical of novel, unknown exploits.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-text">
+                &copy; 2026 AnomalyDetect AI. Built for Academic and Portfolio submissions.
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="console.html">Console</a>
+                <a href="analytics.html">Analytics</a>
+                <a href="security_portal.html">Security Portal</a>
+                <a href="reports.html">Reports</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="docs.html">Docs</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
